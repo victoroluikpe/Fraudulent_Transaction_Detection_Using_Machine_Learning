@@ -144,6 +144,8 @@ async def preddict(transaction: TransactionDate):
         
         )
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         logging.error(f"prediction error: {e}")
 
         raise HTTPException(
@@ -158,7 +160,7 @@ async def train_model():
     global model
 
 
-    if training_lock.loc():
+    if training_lock.locked():
         raise HTTPException(
             status_code=409,
             detail="Model training is already in progress"

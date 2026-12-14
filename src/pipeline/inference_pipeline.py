@@ -96,7 +96,7 @@ def engineer_feature(data):
 
     if 'timestamp' in df.columns:
         df['timestamp'] = pd.to_datetime(df['timestamp'])
-        if df['timestamp'].df.tz is not None:
+        if df['timestamp'].dt.tz is not None:
             df['timestamp'] = df['timestamp'].dt.tz_localize(None)
 
         df['hour'] = df['timestamp'].dt.hour
@@ -105,7 +105,7 @@ def engineer_feature(data):
 
     # clculating the velocity spike for a particular user
     if 'customer_id' in df.columns:
-        for idx, row in df.iterrow():
+        for idx, row in df.iterrows():
             customer_id = row['customer_id']
             txn_time = row['timestamp']
 
@@ -123,6 +123,7 @@ def engineer_feature(data):
     df['new_account'] = ((df['account_age_days'] >= 30)&(df['account_age_days'] < 90)).astype(int)
     df['very_new_account'] = (df['account_age_days'] < 30).astype(int)
     df['velocity_spike'] = (df['txn_velocity_1h'] >=3).astype(int)
+    df['month'] = df['timestamp'].dt.month
 
     return df
 
