@@ -13,7 +13,7 @@ def load_registered_model():
     """
 
     Model_name = model_name
-    Model_version = model_version
+    Model_version = "5"
 
     model_uri = f"models:/{Model_name}/{Model_version}"
 
